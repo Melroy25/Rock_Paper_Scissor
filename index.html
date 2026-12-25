@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rock Paper Scissors with your hand</title>
+  <meta name="description" content="Play rock paper scissors against the computer by showing your hand to the camera, or by tapping a move.">
+  <meta name="theme-color" content="#ee7f9e">
+  <meta property="og:title" content="Rock Paper Scissors with your hand">
+  <meta property="og:description" content="Show your hand to the camera and play the computer. First to 10 wins.">
+  <meta property="og:image" content="https://rock-paper-scissor-two-beta.vercel.app/assets/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-phase="intro">
+  <main>
+    <section class="side" id="you" data-move="rock" aria-label="You">
+      <p class="score">You <output id="youScore">0</output></p>
+      <div class="disc">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="lines" aria-hidden="true"></canvas>
+        <span class="hand" aria-hidden="true"></span>
+      </div>
+      <p class="caption" id="youCaption"></p>
+    </section>
+
+    <section class="side" id="them" data-move="scissors" aria-label="Computer">
+      <p class="score">Computer <output id="themScore">0</output></p>
+      <div class="disc"><span class="hand" aria-hidden="true"></span></div>
+      <p class="caption" id="themCaption"></p>
+    </section>
+
+    <p class="call" id="call" role="status"></p>
+
+    <div class="panel" id="panel">
+      <h1 id="title">Rock Paper Scissors</h1>
+      <p id="message">Show your hand to the camera and play the computer. First to 10 wins.</p>
+      <button class="primary" id="cameraStart">Play with camera</button>
+      <button id="tapStart">Play by tapping</button>
+      <p class="note">Your video stays on this device.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="moves" id="moves" hidden>
+      <button data-pick="rock">Rock</button>
+      <button data-pick="paper">Paper</button>
+      <button data-pick="scissors">Scissors</button>
+    </div>
+    <div class="tools" id="tools" hidden>
+      <button id="reset">Start again</button>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </div>
+  </footer>
+</body>
+</html>
